@@ -135,7 +135,8 @@ function cff_field_is_hidden($field) {
       $url = wp_get_attachment_url($id);
       if ($url) {
         $mime = get_post_mime_type($id);
-        $type_attr = $mime ? ' type="' . esc_attr($mime) . '"' : '';
+        // Chrome skips <source type="video/quicktime">; without type it still plays H.264 .mov.
+        $type_attr = ($mime && $mime !== 'video/quicktime') ? ' type="' . esc_attr($mime) . '"' : '';
         return '<video class="cff-media-video" controls preload="metadata">'
           . '<source src="' . esc_url($url) . '"' . $type_attr . '>'
           . '</video>';

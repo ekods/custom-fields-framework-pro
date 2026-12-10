@@ -647,7 +647,10 @@ jQuery(function($){
       if (att.type === 'video' || (att.mime && String(att.mime).indexOf('video/') === 0)) {
         if (att.url) {
           var $video = $('<video>', { class: 'cff-media-video', controls: true, preload: 'metadata' });
-          $('<source>', { src: att.url, type: att.mime || '' }).appendTo($video);
+          // Chrome skips <source type="video/quicktime">; without type it still plays H.264 .mov.
+          var $source = $('<source>', { src: att.url });
+          if (att.mime && att.mime !== 'video/quicktime') $source.attr('type', att.mime);
+          $source.appendTo($video);
           $video.appendTo($preview);
           if ($actions.length) {
             $preview.append($actions);

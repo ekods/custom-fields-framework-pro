@@ -1,6 +1,6 @@
 === Custom Fields Framework Pro ===
 Contributors: ekods
-Stable tag: 2.5.56
+Stable tag: 2.5.57
 
 Custom fields with Field Groups, Repeater, Flexible Content, Location rules, and CFF-compatible frontend helpers.
 
@@ -15,6 +15,9 @@ Build structured WordPress content with custom fields, nested repeaters, groups,
 3. Open Custom Fields and create a Field Group with location rules.
 
 == Changelog ==
+
+= 2.5.57 =
+- Play .mov (video/quicktime) files in media previews and the video shortcode in Chrome by leaving out the unsupported source type.
 
 = 2.5.56 =
 - Space the Import Content search field and button and keep the destination table inside its panel on narrow screens.

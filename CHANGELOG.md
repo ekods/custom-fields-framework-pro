@@ -1,3 +1,7 @@
+## 2.5.57
+
+- Play .mov (video/quicktime) files in media previews and the video shortcode in Chrome by leaving out the unsupported source type.
+
 ## 2.5.56
 
 - Space the Import Content search field and button and keep the destination table inside its panel on narrow screens.

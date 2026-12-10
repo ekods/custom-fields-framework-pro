@@ -290,7 +290,8 @@ if (!function_exists(__NAMESPACE__ . '\cff_shortcode_render_video')) {
     if ($loop) $attrs .= ' loop';
     if ($playsinline) $attrs .= ' playsinline';
 
-    $source_type = $mime !== '' ? ' type="' . esc_attr($mime) . '"' : '';
+    // Chrome skips <source type="video/quicktime">; without type it still plays H.264 .mov.
+    $source_type = ($mime !== '' && $mime !== 'video/quicktime') ? ' type="' . esc_attr($mime) . '"' : '';
     return '<video' . $attrs . '><source src="' . esc_url($url) . '"' . $source_type . '></video>';
   }
 }
